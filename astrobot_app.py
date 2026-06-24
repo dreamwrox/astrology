@@ -12,6 +12,7 @@ Deploy: push to GitHub -> share.streamlit.io -> add ANTHROPIC_API_KEY in app sec
 """
 
 import os
+import datetime
 import streamlit as st
 import anthropic
 
@@ -162,7 +163,12 @@ if not st.session_state.profile_set:
         b = st.session_state.birth
         col1, col2 = st.columns(2)
         b["name"] = col1.text_input("Name", b["name"])
-        b["date"] = col2.date_input("Birth date", value=None)
+        b["date"] = col2.date_input(
+            "Birth date",
+            value=None,
+            min_value=datetime.date(1900, 1, 1),
+            max_value=datetime.date.today(),
+        )
         b["time"] = col1.text_input("Birth time (e.g. 14:30)", b["time"])
         b["place"] = col2.text_input("Birth place", b["place"])
         b["sign"] = st.selectbox("Zodiac sign", ZODIAC, index=ZODIAC.index(b["sign"]))
